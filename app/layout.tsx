@@ -11,7 +11,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className='cursor-none'>
-      <body className="flex h-screen align-middle justify-center bg-[#FDFCF7]">
+      <body className="flex h-screen w-full bg-[#FDFCF7]">
         <Analytics/>
         <LayoutClient>{children}</LayoutClient>
       </body>

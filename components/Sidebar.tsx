@@ -66,10 +66,11 @@ export default function Sidebar({
     <motion.div
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1, transition: { duration: 0.5} }}
-      className="flex align-top justify-end-safe w-64 border-r border-[#0D0B21] p-4"
+      className="h-full w-54 shrink-0 flex align-top justify-end-safe border-r border-[#0D0B21] py-8 "
     >
       <div className="flex flex-col gap-2 justify-between">
-        <div className=" ml-auto flex flex-col gap-2 mr-15">
+        <div className=" flex flex-col gap-2 ml-8">
+          <p>Explore</p>
           {tabs.map((link, idx) => (
             <Link href={link.href} key={idx} className="cursor-none" 
               onMouseEnter={() => {

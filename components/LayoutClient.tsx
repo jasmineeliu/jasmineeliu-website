@@ -73,7 +73,11 @@ export default function LayoutClient({
                     {/* <p>Navigation</p> */}
                     {tabs.map((link) => (
                       <div key={link.href} className="flex w-full items-center">
-                        <Link href={link.href} className="cursor-none" onClick={() => setNavigationOpen((prev) => !prev)}>
+                        <Link
+                          href={link.href}
+                          className="cursor-none"
+                          onClick={() => setNavigationOpen((prev) => !prev)}
+                        >
                           <div className="flex flex-row items-center gap-4">
                             <svg
                               width={18}
@@ -119,9 +123,16 @@ export default function LayoutClient({
           </div>
         </div>
       ) : (
-        <div className="w-[80%] py-[7%] flex flex-row bg-[#FDFCF7]">
-          <Sidebar tabs={tabs} currentTab={pathname} />
-          {children}
+        <div className="flex h-dvh w-full flex-row overflow-hidden bg-[#FDFCF7]">
+          {/* Sidebar */}
+          <div className="h-full shrink-0">
+            <Sidebar tabs={tabs} currentTab={pathname} />
+          </div>
+
+          {/* Main content */}
+          <main className="relative min-w-0 min-h-0 flex-1 overflow-y-auto ">
+            {children}
+          </main>
         </div>
       )}
     </CursorProvider>
