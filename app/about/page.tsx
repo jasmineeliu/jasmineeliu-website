@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import StaggerText from "@/components/StaggerText";
-import Cat from "@/components/Cat";
+import Cat from "@/components/cat";
 import { profileLinks } from "@/data/links";
 
 export const metadata: Metadata = {

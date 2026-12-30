@@ -113,9 +113,9 @@ export const featuredCommunities: FeaturedCommunityItem[] = [
     duration: "June 2026 – Present",
     description: "I currently lead the Harvey Mudd College SWE chapter, connecting our 80+ members with engineers and professionals from industry through networking events and company visits. I secured $13,750 in funding to support 25 students attending the WE26 National Conference in Boston, coordinating funding allocation and travel logistics. I also organized a STEM outreach conference at Harvey Mudd, welcoming 50+ local middle and high school girls to campus for a day of engineering activities and conversations designed to encourage them to explore STEM.",
     photos: [
-      { alt: "SWE photo 1", src: "/swe_1.jpg" }, // add src: "/swe_1.jpg"
-      { alt: "SWE photo 2", src: "/swe_2.jpeg" }, // add src: "/swe_2.jpg"
-      { alt: "SWE photo 3", src: "/swe_3.jpg" }, // add src: "/swe_3.jpg"
+      { alt: "SWE photo 1", src: "/swe_1.jpg" }, 
+      { alt: "SWE photo 2", src: "/swe_2.jpeg" }, 
+      { alt: "SWE photo 3", src: "/swe_3.JPG" }, 
     ],
   },
   {
