@@ -1,6 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { HoverVideoMedia } from "@/components/work/HoverVideoMedia";
+import { useCursor } from "@/components/CursorProvider";
 
 export interface ExperienceItem {
   title: string;
@@ -23,7 +26,9 @@ export default function ExperienceCard({
   tags,
   href,
 }: ExperienceItem) {
-  return (
+  const { setCursor, resetCursor } = useCursor();
+
+  const card = (
     <div className="flex h-full flex-col overflow-hidden ">
       <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-[5px]">
         {media ? (
@@ -52,7 +57,17 @@ export default function ExperienceCard({
       <div className="flex flex-1 flex-col gap-3 py-4 ">
         <div className="space-y-1">
           <div className="flex justify-between">
-            <h3 className="text-sm font-medium text-neutral-900">{title}</h3>
+            <h3 className="inline-flex items-center gap-1 text-sm font-medium text-neutral-900">
+              {title}
+              {href && (
+                <span
+                  aria-hidden="true"
+                  className="text-[11px] text-neutral-400"
+                >
+                  ↗
+                </span>
+              )}
+            </h3>
             <div>
               {tags.length > 0 && (
                 <ul
@@ -71,7 +86,6 @@ export default function ExperienceCard({
               )}
             </div>
           </div>
-          
 
           <p className="text-xs leading-relaxed text-neutral-500">
             {subheading}
@@ -80,4 +94,22 @@ export default function ExperienceCard({
       </div>
     </div>
   );
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onMouseEnter={() => setCursor("rotated")}
+        onMouseLeave={resetCursor}
+        onClick={resetCursor}
+        className="block h-full"
+      >
+        {card}
+      </a>
+    );
+  }
+
+  return card;
 }

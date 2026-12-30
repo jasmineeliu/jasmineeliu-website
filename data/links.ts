@@ -4,11 +4,6 @@ export const socialLinks = {
   resume: "/resume.pdf",
 } as const;
 
-export const profileLinks = [
-  { href: socialLinks.github, label: "github" },
-  { href: socialLinks.linkedin, label: "linkedin" },
-] as const;
-
 export const connectLinks = [
   { href: socialLinks.linkedin, label: "linkedin" },
   { href: socialLinks.github, label: "github" },

@@ -1,10 +1,10 @@
 import Image from "next/image";
 import WorkSidenav from "@/components/WorkSidenav";
 import ExperienceCard from "@/components/ExperienceCard";
+import FeaturedCommunities from "@/components/FeaturedCommunities";
 import {
   softwareExperience,
   researchExperience,
-  featuredCommunities,
   otherCommunities,
 } from "@/data/experience";
 
@@ -25,9 +25,11 @@ export default function WorkPage() {
 
         <section
           id="software"
-          className="min-h-[70vh] scroll-mt-10 border-t border-neutral-300/70 py-10"
+          className="min-h-[70vh] scroll-mt-24 border-t border-neutral-300/70 py-10"
         >
-          <h2 className="text-sm text-neutral-500 w-[100%] text-center">software</h2>
+          <h2 className="text-sm text-neutral-500 w-[100%] text-center">
+            software
+          </h2>
           <div className="mt-8 grid grid-cols-1 gap-12 sm:grid-cols-2">
             {softwareExperience.map((item, idx) => (
               <ExperienceCard key={`${item.title}-${idx}`} {...item} />
@@ -37,9 +39,11 @@ export default function WorkPage() {
 
         <section
           id="research"
-          className="min-h-[70vh] scroll-mt-10 border-t border-neutral-300/70 py-10"
+          className="min-h-[70vh] scroll-mt-24 border-t border-neutral-300/70 py-10"
         >
-          <h2 className="text-sm text-neutral-500 w-[100%] text-center">research</h2>
+          <h2 className="text-sm text-neutral-500 w-[100%] text-center">
+            research
+          </h2>
           <div className="mt-8 flex flex-col">
             {researchExperience.map((item, idx) => (
               <div
@@ -85,62 +89,13 @@ export default function WorkPage() {
 
         <section
           id="communities"
-          className="min-h-[70vh] scroll-mt-10 border-t border-neutral-300/70 py-10"
+          className="min-h-[70vh] scroll-mt-24 border-t border-neutral-300/70 py-10"
         >
-          <h2 className="text-sm text-neutral-500 w-[100%] text-center">communities</h2>
+          <h2 className="text-sm text-neutral-500 w-[100%] text-center">
+            communities
+          </h2>
 
-          <div className="mt-10 flex flex-col gap-16">
-            {featuredCommunities.map((item, idx) => {
-              const reverse = idx % 2 === 1;
-
-              return (
-                <div
-                  key={`${item.org}-${idx}`}
-                  className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
-                >
-                  <div className={`space-y-1.5 ${reverse ? "md:order-2" : ""}`}>
-                    <p className="text-xs text-neutral-400">{item.duration}</p>
-                    <h3 className="text-base font-medium text-neutral-900">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-neutral-600">{item.org}</p>
-                    <p className="pt-1.5 text-sm leading-relaxed text-neutral-500">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div
-                    className={`grid aspect-[4/3] grid-cols-2 grid-rows-2 gap-2.5 ${
-                      reverse ? "md:order-1" : ""
-                    }`}
-                  >
-                    {item.photos.slice(0, 3).map((photo, photoIdx) => (
-                      <div
-                        key={`${item.org}-photo-${photoIdx}`}
-                        className={`relative overflow-hidden rounded-[5px] bg-[#eae5de] ${
-                          photoIdx === 0 ? "row-span-2" : ""
-                        }`}
-                      >
-                        {photo.src ? (
-                          <Image
-                            src={photo.src}
-                            alt={photo.alt}
-                            fill
-                            sizes="(max-width: 768px) 50vw, 28vw"
-                            className="object-cover transition-transform duration-300 hover:scale-[1.02]"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center text-[11px] text-neutral-400">
-                            photo
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <FeaturedCommunities />
 
           <div className="pt-8">
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">

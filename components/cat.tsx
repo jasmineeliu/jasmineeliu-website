@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useCursor } from "@/components/CursorProvider";
 import { motion } from "framer-motion";
 
 const frames = [
@@ -98,14 +99,26 @@ const frames = [
 `,
 ];
 
+const textOptions = ["shhhh..", "meow", "hello!", "zzz...", "eepy", "boop!"];
+
+
 export default function Cat() {
   const [frame, setFrame] = useState(0);
   const [awake, setAwake] = useState(false);
+  const { setCursor, resetCursor } = useCursor();
 
   useEffect(() => {
     if (awake) {
       setFrame(7);
-      return;
+      setCursor(
+        "text",
+        <div className="relative flex flex-col items-center justify-center px-4 bg-black select-none">
+          <p className="text-[10px] text-white italic">
+            {textOptions[Math.floor(Math.random() * textOptions.length)]}
+          </p>
+        </div>,
+      );
+      return () => resetCursor();
     }
 
     setFrame(0);
@@ -114,16 +127,19 @@ export default function Cat() {
     }, 1000);
 
     return () => clearInterval(intervalId);
-  }, [awake]);
+  }, [awake, setCursor, resetCursor]);
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1, transition: { duration: 0.5, delay: 0.8 } }}
-      viewport={{ once: true }}
-      onMouseEnter={() => setAwake(true)}
-      onMouseLeave={() => setAwake(false)}
-      className="flex h-[160px] w-[180px] items-center justify-center overflow-hidden sm:h-[200px] sm:w-[220px]"
+      onMouseEnter={() => {
+        setAwake(true);
+      }}
+      onMouseLeave={() => {
+        setAwake(false);
+      }}
+      className="cursor-none p-2 flex items-center justify-center overflow-hidden w-[180px] sm:w-[220px] h-[160px] sm:h-[200px]"
     >
       <div className="origin-center scale-85 sm:scale-100">
         <pre

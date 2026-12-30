@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import StaggerText from "@/components/StaggerText";
+import { useCursor } from "@/components/CursorProvider";
 import { connectLinks } from "@/data/links";
 
 const sections = [
@@ -12,6 +13,7 @@ const sections = [
 
 export default function WorkSidenav() {
   const [activeId, setActiveId] = useState<string>(sections[0].id);
+  const { setCursor, resetCursor } = useCursor();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -48,7 +50,7 @@ export default function WorkSidenav() {
   };
 
   return (
-    <aside className="md:sticky md:top-10 md:self-start">
+    <aside className="md:sticky md:top-24 md:self-start">
       <div className="flex flex-col gap-6 md:gap-8">
         <div className="space-y-2.5">
           <p className="text-xs text-neutral-400">navigation</p>
@@ -63,10 +65,11 @@ export default function WorkSidenav() {
                 <a
                   key={id}
                   href={`#${id}`}
-                  
+                  onMouseEnter={() => setCursor("rotated")}
+                  onMouseLeave={resetCursor}
                   onClick={(e) => handleClick(e, id)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`text-sm transition-colors ${
+                  className={`text-sm transition-colors cursor-none ${
                     isActive
                       ? "text-neutral-900"
                       : "text-neutral-500 hover:text-neutral-900"

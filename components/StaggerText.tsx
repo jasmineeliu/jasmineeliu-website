@@ -3,6 +3,7 @@
 import type { AriaAttributes, MouseEventHandler, ReactNode } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useCursor } from "@/components/CursorProvider";
 
 const MotionLink = motion.create(Link);
 
@@ -27,12 +28,13 @@ export default function StaggerText({
   "aria-current": ariaCurrent,
   suffix,
 }: StaggerTextProps) {
+  const { setCursor, resetCursor } = useCursor();
   const letters = text.split("");
   const underlineClass = underline ? "underline" : "";
 
   const content = (
     <>
-      <span className="relative inline-block overflow-hidden whitespace-nowrap align-bottom">
+      <span className="relative inline-block overflow-hidden whitespace-nowrap align-bottom cursor-none">
         <span className="block">
           {letters.map((l, i) => (
             <motion.span
@@ -89,7 +91,12 @@ export default function StaggerText({
         href={href}
         initial="initial"
         whileHover="hovered"
-        onClick={onClick}
+        onMouseEnter={() => setCursor("rotated")}
+        onMouseLeave={resetCursor}
+        onClick={(e) => {
+          resetCursor();
+          onClick?.(e);
+        }}
         aria-current={ariaCurrent}
         className={sharedClassName}
       >
@@ -103,7 +110,12 @@ export default function StaggerText({
       href={href}
       initial="initial"
       whileHover="hovered"
-      onClick={onClick}
+      onMouseEnter={() => setCursor("rotated")}
+      onMouseLeave={resetCursor}
+      onClick={(e) => {
+        resetCursor();
+        onClick?.(e);
+      }}
       aria-current={ariaCurrent}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}

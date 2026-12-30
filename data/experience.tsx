@@ -16,6 +16,7 @@ export const softwareExperience: ExperienceItem[] = [
     // imageAlt: "description of photo",
     video: "/make_recording.mp4",
     tags: ["Full Stack", "Community"],
+    href: "https://make.hmc.edu/",
   },
   {
     title: "Hyperschedule",
@@ -23,7 +24,8 @@ export const softwareExperience: ExperienceItem[] = [
     image: "/hyperschedule_cover.png",
     // imageAlt: "description of photo",
     video: "/hyperschedule_recording.mp4",
-    tags: ["Contributor", "Full Stack"],
+    tags: ["Maintainer"],
+    href: "https://hyperschedule.io/",
   },
   {
     title: "Code the Change x ODFW",
@@ -89,6 +91,7 @@ export const researchExperience: ResearchItem[] = [
 export interface CommunityPhoto {
   src?: string;
   alt: string;
+  hoverDesc?: string;
 }
 
 export interface FeaturedCommunityItem {
@@ -113,9 +116,9 @@ export const featuredCommunities: FeaturedCommunityItem[] = [
     duration: "June 2026 – Present",
     description: "I currently lead the Harvey Mudd College SWE chapter, connecting our 80+ members with engineers and professionals from industry through networking events and company visits. I secured $13,750 in funding to support 25 students attending the WE26 National Conference in Boston, coordinating funding allocation and travel logistics. I also organized a STEM outreach conference at Harvey Mudd, welcoming 50+ local middle and high school girls to campus for a day of engineering activities and conversations designed to encourage them to explore STEM.",
     photos: [
-      { alt: "SWE photo 1", src: "/swe_1.jpg" }, 
-      { alt: "SWE photo 2", src: "/swe_2.jpeg" }, 
-      { alt: "SWE photo 3", src: "/swe_3.JPG" }, 
+      { alt: "SWE photo 1", src: "/swe_1.jpg", hoverDesc: "HMC SWE @ WE26" }, 
+      { alt: "SWE photo 2", src: "/swe_2.jpeg", hoverDesc: "Hosting a conference for highschoolers" }, 
+      { alt: "SWE photo 3", src: "/swe_3.JPG", hoverDesc: "Company event w/ Stripe" }, 
     ],
   },
   {
@@ -124,9 +127,9 @@ export const featuredCommunities: FeaturedCommunityItem[] = [
     duration: "August 2025 – Present",
     description: "At APISPAM I mentor a group of Mudd underclassmen, helping them navigate their transition to college by sharing advice, showing them around campus, bringing them together for meals, and organizing fun activities throughout the semester (eating lots of food)! Beyond my mentor group, I also help host workshops and events for the broader APISPAM community, creating opportunities for students to build community with one another :)",
     photos: [
-      { alt: "APISPAM photo 1", src: "/apispam_2.jpg" }, // add src: "/apispam_1.jpg"
-      { alt: "APISPAM photo 2", src: "/apispam_1.jpg" }, // add src: "/apispam_2.jpg"
-      { alt: "APISPAM photo 3", src: "/apispam_3.jpg" }, // add src: "/apispam_3.jpg"
+      { alt: "APISPAM photo 1", src: "/apispam_2.jpg", hoverDesc: "Making Vietnamese spring rolls!" }, 
+      { alt: "APISPAM photo 2", src: "/apispam_1.jpg", hoverDesc: "Dinner with my mentor group <3" }, 
+      { alt: "APISPAM photo 3", src: "/apispam_3.jpg", hoverDesc: "APISPAM all together" }, 
     ],
   },
 ];

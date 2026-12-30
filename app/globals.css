@@ -22,3 +22,14 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter), "Inter", sans-serif;
 }
+
+html,
+body,
+*,
+*::before,
+*::after,
+*:hover,
+*:active,
+*:focus {
+  cursor: none !important;
+}
