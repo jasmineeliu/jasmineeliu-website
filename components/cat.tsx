@@ -1,7 +1,8 @@
 "use client";
+
 import { useState, useEffect } from "react";
-import { useCursor } from "@/components/CursorProvider";
 import { motion } from "framer-motion";
+
 const frames = [
   `
 \n
@@ -97,59 +98,36 @@ const frames = [
 `,
 ];
 
-export default function CatPage() {
+export default function Cat() {
   const [frame, setFrame] = useState(0);
   const [awake, setAwake] = useState(false);
-  const textOptions = ["shhhh..", "meow", "hello!", "zzz...", "eepy", "boop!"];
-
-  const { setCursor, resetCursor } = useCursor();
 
   useEffect(() => {
-    let intervalId: NodeJS.Timeout;
-    if (!awake) {
-      intervalId = setInterval(() => {
-        setFrame((prev) => {
-          if (prev === 6) {
-            return 0;
-          } else {
-            return prev + 1;
-          }
-        });
-      }, 1000);
-    } else {
+    if (awake) {
       setFrame(7);
-      setCursor(
-        "text",
-        <div className="relative flex flex-col items-center justify-center px-4 bg-black select-none">
-          <p className="text-[10px] text-white italic">
-            {textOptions[Math.floor(Math.random() * textOptions.length)]}
-          </p>
-        </div>,
-      );
+      return;
     }
 
-    return () => {
-      setFrame(0);
-      resetCursor();
-      if (intervalId) clearInterval(intervalId);
-    };
+    setFrame(0);
+    const intervalId = setInterval(() => {
+      setFrame((prev) => (prev === 6 ? 0 : prev + 1));
+    }, 1000);
+
+    return () => clearInterval(intervalId);
   }, [awake]);
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1, transition: { duration: 0.5, delay: 0.8 } }}
-      onMouseEnter={() => {
-        setAwake(true);
-      }}
-      onMouseLeave={() => {
-        setAwake(false);
-      }}
-      className="cursor-none p-2 flex items-center justify-center overflow-hidden w-[180px] sm:w-[220px] h-[160px] sm:h-[200px]"
+      viewport={{ once: true }}
+      onMouseEnter={() => setAwake(true)}
+      onMouseLeave={() => setAwake(false)}
+      className="flex h-[160px] w-[180px] items-center justify-center overflow-hidden sm:h-[200px] sm:w-[220px]"
     >
-      <div className="cursor-none scale-85 sm:scale-100 origin-center">
+      <div className="origin-center scale-85 sm:scale-100">
         <pre
-          className=" cursor-none text-[13px] sm:text-[14px] select-none"
+          className="select-none text-[13px] sm:text-[14px]"
           style={{
             fontFamily: "Menlo, Monaco, Consolas, 'Courier New', monospace",
             lineHeight: "0.7",
@@ -162,4 +140,3 @@ export default function CatPage() {
     </motion.div>
   );
 }
-
