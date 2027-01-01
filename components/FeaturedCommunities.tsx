@@ -23,7 +23,7 @@ export default function FeaturedCommunities() {
                 {item.title}
               </h3>
               <p className="text-sm text-neutral-600">{item.org}</p>
-              <p className="pt-1.5 text-sm leading-relaxed text-neutral-500">
+              <p className="pt-1.5 text-xs sm:text-sm leading-relaxed text-neutral-500">
                 {item.description}
               </p>
             </div>

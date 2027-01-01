@@ -31,7 +31,7 @@ export default function Navbar() {
             Jasmine Liu
           </Link>
         </div>
-        <div className="flex gap-6 px-6">
+        <div className="flex gap-6 ">
           {navItems.map(({ href, label }) => {
             const isActive =
               href === "/" ? pathname === "/" : pathname.startsWith(href);

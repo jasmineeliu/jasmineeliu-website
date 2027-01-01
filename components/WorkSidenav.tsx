@@ -50,7 +50,7 @@ export default function WorkSidenav() {
   };
 
   return (
-    <aside className="md:sticky md:top-24 md:self-start">
+    <aside className="hidden md:sticky md:top-24 md:block md:self-start">
       <div className="flex flex-col gap-6 md:gap-8">
         <div className="space-y-2.5">
           <p className="text-xs text-neutral-400">navigation</p>

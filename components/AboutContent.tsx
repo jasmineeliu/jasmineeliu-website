@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -10,6 +11,10 @@ import { useCursor } from "@/components/CursorProvider";
 
 export default function AboutContent() {
   const { setCursor, resetCursor } = useCursor();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
 
   const showImageCursor = (src: string, alt: string, caption: string) => {
     setCursor(
@@ -185,7 +190,7 @@ export default function AboutContent() {
               >
                 <span>Connect with me</span>
                 <p className="hidden select-none lg:block">/</p>
-                <div className="flex flex-wrap items-center gap-4 opacity-70">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-4 opacity-70">
                   <p>jasmliu [at] hmc.edu</p>
                   {connectLinks.map(({ href, label }) => (
                     <StaggerText
